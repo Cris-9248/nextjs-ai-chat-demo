@@ -5,9 +5,11 @@ import {
   createUIMessageStreamResponse,
   type UIMessage,
 } from "ai";
-import { deepseek } from "@ai-sdk/deepseek";
+import { createDeepSeek } from "@ai-sdk/deepseek";
 
-export const runtime = "nodejs";
+const deepseek = createDeepSeek({
+  apiKey: process.env.DEEPSEEK_API_KEY ?? "",
+});
 
 export async function POST(req: Request) {
   const { messages }: { messages: UIMessage[] } = await req.json();
